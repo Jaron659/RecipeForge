@@ -1,0 +1,63 @@
+<div class="main">
+<h2>New Recipe</h2>
+<small>Ingredients and Steps are Both FromArrays.</small>
+<form [formGroup]="recipeForm" (ngSubmit)="save()">
+<div>
+
+    <label>RECIPE NAME</label>
+    <input type="text" formControlName="recipeName" class="recipe-name">
+    @if(recipeForm.controls.recipeName.touched &&
+        recipeForm.controls.recipeName.hasError('required')){
+            <small>
+                Recipe Name Is Required.
+            </small>
+        }
+    @if(recipeForm.controls.recipeName.touched &&
+        recipeForm.controls.recipeName.hasError('minLength')){
+            <small>
+                Recipe Name Should Be Minimum Length of 3
+            </small>
+        }
+
+    <label>SERVINGS</label>
+    <input type="text" formControlName="servings" class="serving">
+    @if(recipeForm.controls.servings.touched &&
+        recipeForm.controls.servings.hasError('required')){
+            <small>
+                Servings Is Required.
+            </small>
+        }
+    @if(recipeForm.controls.servings.touched &&
+        recipeForm.controls.servings.hasError('WholeNumberValidator')){
+            <small>
+               Serving Should Be A Whole Number 1 to 20.
+            </small>
+        }
+
+    <label>COOK TIME (MIN)</label>
+    <input type="text" formControlName="cookTime" class="cook-Time">
+    @if(recipeForm.controls.cookTime.touched &&
+        recipeForm.controls.cookTime.hasError('required')){
+            <small>
+                Cooking Time Is Required.
+            </small>
+        }
+    @if(recipeForm.controls.cookTime.touched &&
+        recipeForm.controls.cookTime.hasError('WholeNumberValidator')){
+            <small>
+               Cooking Time Should Be A Whole Number 1 to 600.
+            </small>
+        }
+    
+    <label>INGREDIENTS</label>
+
+    <label>STEPS</label>
+    
+
+    <div class="button-btn">
+        <button class="submit-btn">Save Recipe</button>
+        <button class="cancel-btn">Cancel</button>
+    </div>
+</div>
+</form>
+</div>
