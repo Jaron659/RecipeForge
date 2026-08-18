@@ -1,15 +1,8 @@
-import {
-  AbstractControl,
-  ValidationErrors
-} from '@angular/forms';
+import { AbstractControl,ValidationErrors } from '@angular/forms';
 
-
-export function GreaterThanZeroValidator(
-  control: AbstractControl
-): ValidationErrors | null {
+export function GreaterThanZeroValidator( control: AbstractControl ): ValidationErrors | null {
 
   const value = Number(control.value);
-
 
   if (value === null ||value <= 0 ) {
 
@@ -18,7 +11,6 @@ export function GreaterThanZeroValidator(
     };
 
   }
-
 
   return null;
 
