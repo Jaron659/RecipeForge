@@ -1,58 +1,273 @@
-<div>
-<div>
-    <div>
-    <h2>Saved Recipes</h2>
-    <small>Edit opens the builder form,pre-filled.</small>
-    </div>
-    <div>
-        <button>+ New Recipe</button>
-    </div>
-</div>
-<input type="text" placeholder="Search recipes" (input)="search()">
-<div>
-    <table>
-        <thead>
+<div class="page">
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <h1>
+      Recipe<span>Forge</span>
+    </h1>
+
+  </header>
+
+
+  <!-- MAIN CARD -->
+
+  <main class="recipe-card-container">
+
+    <div class="list-card">
+
+      <!-- TITLE -->
+
+      <div class="title-row">
+
+        <div>
+
+          <h2>
+            Saved Recipes
+          </h2>
+
+          <small>
+            Edit opens the builder form, pre-filled.
+          </small>
+
+        </div>
+
+
+        <a
+          routerLink="/dashboard/recipes/add"
+          class="new-button"
+        >
+          + New Recipe
+        </a>
+
+      </div>
+
+
+      <!-- SEARCH -->
+
+      <input
+        type="text"
+        placeholder="Search recipes..."
+        class="search-box"
+        (input)="search($event)"
+      >
+
+
+      <!-- DESKTOP TABLE -->
+
+      <div class="desktop-table">
+
+        <table>
+
+          <thead>
+
             <tr>
-                <th>RECIPE</th>
-                <th>INGREDIENTS</th>
-                <th>STEPS</th>
-                <th>COOK TIME</th>
-                <th>SERVINGS</th>
-                <th>ACTION</th>
+
+              <th>RECIPE</th>
+
+              <th>INGREDIENTS</th>
+
+              <th>STEPS</th>
+
+              <th>COOK TIME</th>
+
+              <th>SERVINGS</th>
+
+              <th>ACTION</th>
+
             </tr>
-        </thead>
-        <tbody>
-            @for(recipe of recipes() track recipe.id){
-            
-            <tr>
-                <td> {{ recipe.recipeName }} </td>
 
-                <td> {{ recipe.serving }} </td>
+          </thead>
 
-                <td [appDirectiveTime]="recipe.cookTime"> {{ recipe.cookTime | pipeTime }} </td>
 
-                <td> {{ recipe.ingredients.length }} </td>
+          <tbody>
 
-                <td> {{ recipe.steps.length }} </td>
+            @for (
+              recipe of filteredRecipes();
+              track recipe.id
+            ) {
+
+              <tr>
 
                 <td>
-                    <button [routerLink]="['/dashboard/recipes', recipe.id]">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
-                        <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708z"/>
-                        </svg>
-                    </button>
-                    <button (click)="deleteRecipe(recipe.id)">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
-                        <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
-                        </svg>
-                    </button>
+                  <strong>
+                    {{ recipe.recipeName }}
+                  </strong>
                 </td>
-            </tr>
+
+
+                <td>
+                  {{ recipe.ingredients.length }}
+                </td>
+
+
+                <td>
+                  {{ recipe.steps.length }}
+                </td>
+
+
+                <td
+                  [appDirectiveTime]="recipe.cookTime"
+                >
+
+                  {{ recipe.cookTime | pipeTime }}
+
+                </td>
+
+
+                <td>
+
+                  {{ recipe.serving }}
+
+                </td>
+
+
+                <td class="actions">
+
+                  <a
+                    [routerLink]="[
+                      '/dashboard/recipes/edit',
+                      recipe.id
+                    ]"
+                    class="edit-button"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
+  <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708z"/>
+</svg>
+                  </a>
+
+
+                  <button
+                    type="button"
+                    class="delete-button"
+                    (click)="deleteRecipe(recipe.id)"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+  <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+</svg>
+                  </button>
+
+                </td>
+
+              </tr>
+
+            }
+
+            @empty {
+
+              <tr>
+
+                <td
+                  colspan="6"
+                  class="no-data"
+                >
+                  No Recipes Found
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <!-- MOBILE CARDS -->
+
+      <div class="mobile-list">
+
+        @for (
+          recipe of filteredRecipes();
+          track recipe.id
+        ) {
+
+          <div class="mobile-recipe">
+
+            <div class="mobile-title-row">
+
+              <strong>
+                {{ recipe.recipeName }}
+              </strong>
+
+
+              <div>
+
+                <a
+                  [routerLink]="[
+                    '/dashboard/recipes/edit',
+                    recipe.id
+                  ]"
+                  class="mobile-edit"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
+  <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708z"/>
+</svg>
+                </a>
+
+
+                <button
+                  type="button"
+                  class="mobile-delete"
+                  (click)="deleteRecipe(recipe.id)"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+  <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+</svg>
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <p>
+
+              {{ recipe.ingredients.length }}
+              ingredients ·
+
+              {{ recipe.steps.length }}
+              steps
+
+            </p>
+
+
+            <strong
+              class="mobile-orange"
+            >
+
+              {{ recipe.cookTime | pipeTime }}
+
+              ·
+
+              {{ recipe.serving | pipeServing }}
+
+            </strong>
+
+          </div>
+
         }
+
         @empty {
-            <small>No Data</small>
+
+          <div class="no-mobile-data">
+            No Recipes Found
+          </div>
+
         }
-        </tbody>
-    </table>
-</div>
+
+      </div>
+
+
+      <p class="bottom-text">
+        Cook time uses the same minutes pipe as the form.
+      </p>
+
+    </div>
+
+  </main>
+
 </div>

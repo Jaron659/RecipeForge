@@ -1,0 +1,292 @@
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  background: #f1f2f5;
+  padding: 35px 4%;
+  font-family: Arial, sans-serif;
+  color: #20242e;
+}
+
+/* Header */
+
+.header {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 42px;
+}
+
+.header h1 span {
+  color: #c94d16;
+}
+
+/* Form */
+
+.form-card {
+  background: white;
+  margin-top: 30px;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-card h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.subtitle {
+  color: #8b9199;
+}
+
+/* Basic fields */
+
+.basic-fields {
+  display: grid;
+  grid-template-columns: 3fr 1.5fr 1fr;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* .field {
+  display: flex;
+  flex-direction: column;
+} */
+
+label {
+  color: #68707b;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+input,
+select {
+  width: 100%;
+  height: 44px;
+  padding: 10px 13px;
+  border: 1px solid #cfd2d6;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #c94d16;
+}
+
+/* Validation */
+
+small {
+  color: #c83a3a;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+/* Cook time */
+
+.time-preview {
+  color: #c94d16;
+  font-size: 14px;
+  margin-top: 7px;
+  font-weight: bold;
+}
+
+/* Sections */
+
+.section {
+  margin-top: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.section h3 {
+  color: #68707b;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.section-heading span {
+  color: #888;
+  font-size: 14px;
+}
+
+/* Ingredients */
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: 2fr 100px 120px 45px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* Steps */
+
+.step-row {
+  display: grid;
+  grid-template-columns: 35px 1fr 45px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.step-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f8e6db;
+  color: #c94d16;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* Buttons */
+
+.icon-button {
+  width: 43px;
+  height: 43px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #e3bbbb;
+  color: #b52d2d;
+  cursor: pointer;
+}
+
+.outline-button {
+  background: white;
+  border: 1px solid #c94d16;
+  color: #c94d16;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.save-button,
+.cancel-button {
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.save-button {
+  background: #c94d16;
+  color: white;
+  border: none;
+}
+
+.cancel-button {
+  background: white;
+  color: #20242e;
+  border: 1px solid #ccc;
+}
+
+/* Remove number arrows */
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+
+
+
+@media (max-width: 767px) {
+
+  .page {
+    padding: 20px 15px;
+  }
+
+  .header h1 {
+    font-size: 30px;
+  }
+
+  .form-card {
+    margin-top: 20px;
+    padding: 22px;
+  }
+
+  .form-card h2 {
+    font-size: 23px;
+  }
+
+  /* Recipe name full width */
+
+  .basic-fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .recipe-name-field {
+    grid-column: 1 / -1;
+  }
+
+  /* Ingredients */
+
+  .ingredient-row {
+    grid-template-columns: 1fr 45px;
+    padding: 12px;
+    border: 1px solid #d8dadd;
+    border-radius: 10px;
+  }
+
+  .ingredient-row .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ingredient-row select {
+    grid-column: 1;
+  }
+
+  .ingredient-row .icon-button {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Steps */
+
+  .step-row {
+    grid-template-columns: 30px 1fr 40px;
+  }
+
+  .step-row input {
+    font-size: 14px;
+  }
+
+  /* Bottom buttons */
+
+  .buttons {
+    gap: 10px;
+  }
+
+  .save-button,
+  .cancel-button {
+    flex: 1;
+  }
+
+}

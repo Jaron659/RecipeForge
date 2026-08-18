@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  background: #f1f2f5;
+  padding: 35px 4%;
+  font-family: Arial, sans-serif;
+  color: #20242e;
+}
+
+/* Header */
+
+.header {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 42px;
+}
+
+.header h1 span {
+  color: #c94d16;
+}
+
+/* Main card */
+
+.recipe-card-container {
+  margin-top: 30px;
+}
+
+.list-card {
+  background: white;
+  padding: 35px;
+  min-height: 650px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Title */
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.title-row h2 {
+  margin: 0 0 5px;
+  font-size: 30px;
+}
+
+.title-row small {
+  color: #8b9199;
+  font-size: 16px;
+}
+
+/* New button */
+
+.new-button {
+  background: #c94d16;
+  color: white;
+  text-decoration: none;
+  padding: 15px 25px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* Search */
+
+.search-box {
+  width: 360px;
+  max-width: 100%;
+  margin: 25px 0;
+  padding: 14px 16px;
+  border: 1px solid #cfd2d6;
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+.search-box:focus {
+  outline: none;
+  border-color: #c94d16;
+}
+
+/* Table */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f7f8f9;
+}
+
+th {
+  padding: 14px;
+  text-align: left;
+  color: #68707b;
+  font-size: 14px;
+}
+
+td {
+  padding: 18px 14px;
+  border-bottom: 1px solid #e4e5e7;
+  font-size: 17px;
+}
+
+td strong {
+  font-size: 18px;
+}
+
+/* Actions */
+
+.actions {
+  white-space: nowrap;
+}
+
+.edit-button,
+.delete-button {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: white;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.edit-button {
+  color: #17588b;
+  border: 1px solid #b9cbdc;
+}
+
+.delete-button {
+  color: #b42e2e;
+  border: 1px solid #e5bcbc;
+  margin-left: 5px;
+}
+
+/* No data */
+
+.no-data,
+.no-mobile-data {
+  text-align: center;
+  color: #888;
+  padding: 40px;
+}
+
+.bottom-text {
+  color: #8b9199;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+/* Mobile list hidden in desktop */
+
+.mobile-list {
+  display: none;
+}
+
+
+
+@media (max-width: 767px) {
+
+  .page {
+    padding: 20px 15px;
+  }
+
+  .header {
+    padding-bottom: 20px;
+  }
+
+  .header h1 {
+    font-size: 30px;
+  }
+
+  .list-card {
+    padding: 20px;
+    min-height: 700px;
+  }
+
+  .title-row {
+    align-items: center;
+  }
+
+  .title-row h2 {
+    font-size: 23px;
+  }
+
+  .title-row small {
+    display: none;
+  }
+
+  .new-button {
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  /* Hide table */
+
+  .desktop-table {
+    display: none;
+  }
+
+  /* Show mobile cards */
+
+  .mobile-list {
+    display: block;
+  }
+
+  .mobile-recipe {
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #d8dadd;
+    border-radius: 12px;
+  }
+
+  .mobile-title-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mobile-title-row strong {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .mobile-title-row div {
+    display: flex;
+    gap: 5px;
+  }
+
+  .mobile-edit,
+  .mobile-delete {
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: white;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-edit {
+    color: #17588b;
+    border: 1px solid #b9cbdc;
+  }
+
+  .mobile-delete {
+    color: #b42e2e;
+    border: 1px solid #e5bcbc;
+  }
+
+  .mobile-recipe p {
+    color: #8b9199;
+    margin: 8px 0 3px;
+    font-size: 14px;
+  }
+
+  .mobile-orange {
+    color: #c94d16;
+    font-size: 15px;
+  }
+
+  .bottom-text {
+    display: none;
+  }
+
+}

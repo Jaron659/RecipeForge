@@ -1,10 +1,23 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {
+  Component
+} from '@angular/core';
+
+import {
+  RouterOutlet
+} from '@angular/router';
+
 
 @Component({
+
   selector: 'app-dashboard',
-  imports: [RouterOutlet],
+
+  imports: [
+    RouterOutlet
+  ],
+
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.css',
+
+  styleUrl: './dashboard.css'
+
 })
 export class Dashboard {}

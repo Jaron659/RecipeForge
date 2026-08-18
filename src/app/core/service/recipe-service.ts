@@ -1,134 +1,229 @@
 import { Injectable, signal } from '@angular/core';
+
 import { Recipe } from '../../models/recipe.model';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class RecipeService {
-    private recipes = signal<Recipe[]>([
-    
+
+  private recipes = signal<Recipe[]>([
+
     {
-        id:1,
-        recipeName:"Chettinadu Pepper Chicken",
-        serving:4,
-        cookTime:95,
-        ingredients:[{
-            ingredientName:"Chicken",
-            quantity:750,
-            unit:"g"
-        },
+      id: 1,
+
+      recipeName: 'Chettinadu Pepper Chicken',
+
+      serving: 4,
+
+      cookTime: 95,
+
+      ingredients: [
+
         {
-         ingredientName:"Black Pepper",
-         quantity:2,
-         unit:"tbsp"  
+          ingredientName: 'Chicken',
+          quantity: 750,
+          unit: 'g'
         },
+
         {
-          ingredientName:"White Pepper",
-          quantity:2,
-          unit:"tsp"    
+          ingredientName: 'Black Pepper',
+          quantity: 2,
+          unit: 'tbsp'
+        },
+
+        {
+          ingredientName: 'White Pepper',
+          quantity: 2,
+          unit: 'tsp'
         }
-        ],
-        steps:[
-            'Marinate The Chicken With Turmeric and Salt',
-            'Roast and Grind The Peppercorns'
-        ]
+
+      ],
+
+      steps: [
+
+        'Marinate The Chicken With Turmeric and Salt',
+
+        'Roast and Grind The Peppercorns'
+
+      ]
+
     },
+
+
     {
-        id:2,
-        recipeName:"Tomato Rasam",
-        serving:9,
-        cookTime:35,
-        ingredients:[{
-            ingredientName:"Tomato",
-            quantity:750,
-            unit:"g"
-        },
+      id: 2,
+
+      recipeName: 'Tomato Rasam',
+
+      serving: 6,
+
+      cookTime: 35,
+
+      ingredients: [
+
         {
-         ingredientName:"Curry Leave",
-         quantity:2,
-         unit:"g"  
+          ingredientName: 'Tomato',
+          quantity: 750,
+          unit: 'g'
         },
+
         {
-          ingredientName:"Coriander",
-          quantity:5,
-          unit:"tsp"    
+          ingredientName: 'Curry Leave',
+          quantity: 2,
+          unit: 'g'
+        },
+
+        {
+          ingredientName: 'Coriander',
+          quantity: 5,
+          unit: 'tsp'
         }
-        ],
-        steps:[
-            'Marinate The Tomato With Water and Salt',
-            'Roast and Grind The Peppercorns'
-        ]
+
+      ],
+
+      steps: [
+
+        'Marinate The Tomato With Water and Salt',
+
+        'Roast and Grind The Peppercorns'
+
+      ]
+
     },
+
+
     {
-        id:3,
-        recipeName:"Kothu Parotta",
-        serving:4,
-        cookTime:95,
-        ingredients:[{
-            ingredientName:"Parotta",
-            quantity:750,
-            unit:"g"
-        },
+      id: 3,
+
+      recipeName: 'Kothu Parotta',
+
+      serving: 3,
+
+      cookTime: 50,
+
+      ingredients: [
+
         {
-         ingredientName:"Salna",
-         quantity:2,
-         unit:"tbsp"  
+          ingredientName: 'Parotta',
+          quantity: 4,
+          unit: 'nos'
         },
+
         {
-          ingredientName:"Gravy",
-          quantity:2,
-          unit:"tsp"    
+          ingredientName: 'Salna',
+          quantity: 2,
+          unit: 'tbsp'
+        },
+
+        {
+          ingredientName: 'Gravy',
+          quantity: 2,
+          unit: 'tsp'
         }
-        ],
-        steps:[
-            'Marinate The Chicken With Turmeric and Salt',
-            'Roast and Grind The Peppercorns'
-        ]
+
+      ],
+
+      steps: [
+
+        'Chop The Parotta',
+
+        'Add Salna and Gravy'
+
+      ]
+
     },
+
+
+    {
+      id: 4,
+
+      recipeName: 'Filter Coffee',
+
+      serving: 2,
+
+      cookTime: 10,
+
+      ingredients: [
+
+        {
+          ingredientName: 'Coffee Powder',
+          quantity: 2,
+          unit: 'tsp'
+        }
+
+      ],
+
+      steps: [
+
+        'Prepare The Coffee Decoction',
+
+        'Add Milk and Sugar'
+
+      ]
+
+    }
+
+  ]);
+
+
+  getRecipes() {
+
+    return this.recipes;
+
+  }
+
+
+  getRecipeById(id: number) {
+
+    return this.recipes().find(
+      recipe => recipe.id === id
+    );
+
+  }
+
+
+  addRecipe(recipe: Recipe) {
+
+    this.recipes.update(list => [
+
+      ...list,
+
+      recipe
+
     ]);
 
-    getRecipes() {
-
-        return this.recipes;
-  
-    }
-
-    getRecipeById(id: number) {
-
-        return this.recipes().find(
-        recipe => recipe.id === id
-        );
-    
-    }
+  }
 
 
+  updateRecipe(recipe: Recipe) {
 
-    addRecipe(recipe: Recipe) {
+    this.recipes.update(list =>
 
-        this.recipes.update(list => [
-        ...list,
-        recipe
-        ]);
-    }
+      list.map(item =>
 
-    updateRecipe(recipe: Recipe) {
+        item.id === recipe.id
+          ? recipe
+          : item
 
-        this.recipes.update(list =>
-        list.map(item =>
-            item.id === recipe.id
-            ? recipe
-            : item
-        )
-        );
+      )
 
-    }
+    );
 
-    deleteRecipe(id: number) {
+  }
 
-        this.recipes.update(list =>
-        list.filter(recipe => recipe.id !== id)
-        );
 
-        
-    }
+  deleteRecipe(id: number) {
+
+    this.recipes.update(list =>
+
+      list.filter(recipe =>
+        recipe.id !== id
+      )
+
+    );
+
+  }
+
 }
